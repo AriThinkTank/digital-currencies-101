@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Money, Explained: stablecoins, CBDCs and crypto for India and Sri Lanka</title>
+<meta name="description" content="An interactive guide to digital currencies, their economics, monetary policy effects and geopolitics, with simulations and data, focused on India and Sri Lanka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%276%27 fill=%27%23b56b82%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1><span class="dot"></span> Digital Money, Explained</h1>
+      <span class="tag">Stablecoins, CBDCs and crypto: how they work, what they do to an economy, and what India and Sri Lanka can do about them. Data as of November 2026.</span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button data-tab="start" class="active"><span class="num">01</span>Start here</button>
+      <button data-tab="basics"><span class="num">02</span>How it works</button>
+      <button data-tab="stable"><span class="num">03</span>Stablecoins</button>
+      <button data-tab="pay"><span class="num">04</span>Payments and remittances</button>
+      <button data-tab="dollar"><span class="num">05</span>Dollarisation lab</button>
+      <button data-tab="cbdc"><span class="num">06</span>CBDC lab</button>
+      <button data-tab="stages"><span class="num">07</span>Policy by stage</button>
+      <button data-tab="geo"><span class="num">08</span>Geopolitics</button>
+      <button data-tab="risk"><span class="num">09</span>Crime and security</button>
+      <button data-tab="south"><span class="num">10</span>India and Sri Lanka</button>
+      <button data-tab="path"><span class="num">11</span>Pathways and recommendations</button>
+      <button data-tab="sources"><span class="num">12</span>Sources and method</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 01 START ============ -->
+<section class="tab active" id="tab-start">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">What this site is for</div>
+      <h2>Money is changing form. This guide walks you through what that means, one step at a time.</h2>
+      <p>You already use digital money every day. Your bank balance and every UPI payment are entries in a bank's database. What people mean by "digital currencies" today is a newer group of instruments. They differ from your bank balance in who issues them and in the kind of ledger that records them.</p>
+      <p>Some of them, like bitcoin, have no issuer at all. Some, like USDT, come from private companies and try to stay worth one US dollar. Others, like India's e-rupee, come from central banks. Each type touches the economy through a different channel, so a benefit or a risk that applies to one type often does not apply to another. Most of the confusion in public debate comes from mixing them up.</p>
+      <p>The tabs above follow the life of a digital currency, from how it gets created to how it ends up in people's savings, and then look at what governments can do. Several tabs have small simulations. You move the sliders, and the charts and the text below them update to show where your choices lead. Every model explains how it was built, and every number links to its source.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">How to use the simulations</div>
+      <p class="small" style="color:var(--ink-2)">Each lab has controls on the left. Moving a slider re-runs the model straight away. The <b>Play</b> button runs the model step by step, so you can watch the system evolve. Presets load real-world cases. Open the <b>"How this model works"</b> box under each lab to see the formula, why each coefficient has the value it has, and the research it draws on.</p>
+      <p class="small" style="color:var(--ink-2)">The models are teaching tools. They are built to show the direction and rough size of effects, and the logic connecting causes to outcomes. They do not forecast exact numbers.</p>
+      <div class="btn-row mt"><button class="btn primary" data-goto="basics">Start with the basics</button><button class="btn" data-goto="dollar">Jump to a lab</button></div>
+    </div>
+  </div>
+
+  <div class="grid g4" id="stat-tiles"></div>
+
+  <div class="section-title"><h2>The family of digital money</h2><span class="small">Tap a card to compare. The reference point is an ordinary bank deposit moved through UPI.</span></div>
+  <div class="types" id="types"></div>
+  <div class="card type-detail" id="type-detail"></div>
+
+  <div class="section-title"><h2>How the tabs fit together</h2><span class="small">The life of a digital currency, and the tab that covers each part.</span></div>
+  <div class="card"><div id="journey"></div></div>
+</section>
+
+<!-- ============ 02 BASICS ============ -->
+<section class="tab" id="tab-basics">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">How it works</div>
+      <h2>A blockchain is a shared record that thousands of computers keep at once</h2>
+      <p>Each computer on the network, called a node, holds a full copy. When the nodes agree on a new batch of transactions, they add it to the end of the record as a "block". Every block carries a short code called a hash, which a mathematical function produces from the block's contents. Each new block also stores the hash of the block before it, so the blocks form a chain.</p>
+      <p>The lab below lets you see why this makes the record so difficult to alter. Type anything into the first block and watch what happens to the blocks after it.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">Ideas on this tab</div>
+      <p class="small" style="color:var(--ink-2)"><b>Hash:</b> a fingerprint of data. Change one letter and the fingerprint changes completely.<br><b>Mining:</b> guessing numbers until a block's hash starts with enough zeros. It costs electricity, which makes rewriting history expensive.<br><b>Private key:</b> the secret that controls a wallet. Whoever holds it controls the coins.<br><b>Fork:</b> a change to the rules. If part of the community refuses it, the chain splits in two.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h4>Lab: build and break a small blockchain</h4>
+      <div class="btn-row"><label class="small">Difficulty (leading zeros)&nbsp;<select id="bc-diff" style="width:auto"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><button class="btn" id="bc-reset">Reset</button></div>
+    </div>
+    <p class="small">This uses the same SHA-256 hash function that Bitcoin uses. A block counts as valid when its hash starts with the chosen number of zeros. Press <b>Mine</b> and your browser tries nonce after nonce until it finds one that works. With four zeros it needs about 65,000 tries on average. Bitcoin's actual difficulty needs around 19 leading zeros in hexadecimal, which is why miners use specialised chips.</p>
+    <div class="chainlab" id="chainlab"></div>
+    <div class="verdict info mt" id="bc-msg">All three blocks are valid. Try editing the text in Block 1.</div>
+  </div>
+
+  <div class="section-title"><h2>The life of a payment</h2><span class="small">Press play to step through what happens when you send a stablecoin to a friend.</span></div>
+  <div class="panel">
+    <div class="btn-row" style="margin-bottom:10px"><button class="btn primary" id="pay-play">Play</button><button class="btn" id="pay-next">Next step</button></div>
+    <div class="steps" id="pay-steps"></div>
+    <div class="verdict info mt" id="pay-text"></div>
+  </div>
+
+  <div class="section-title"><h2>Mining and staking: how strangers agree</h2></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Proof of work (Bitcoin)</h3>
+      <p>Miners gather pending transactions and search for a number that gives the block a hash below a target. The first to find it adds the block and earns new bitcoin plus fees. The reward halves every 210,000 blocks, about every four years. Since April 2024 it has been 3.125 bitcoin per block, and the total supply can never exceed 21 million.</p>
+      <p>The network resets the difficulty every 2,016 blocks so that blocks keep arriving about every ten minutes. To rewrite history, an attacker would need more computing power than all other miners together. That protection costs a great deal of electricity, which the <a href="https://ccaf.io/cbnsi/cbeci" target="_blank" rel="noopener">Cambridge Bitcoin Electricity Consumption Index</a> tracks.</p>
+    </div>
+    <div class="card">
+      <h3>Proof of stake (Ethereum since 2022)</h3>
+      <p>Validators lock up the network's own coins as a deposit, 32 ether at minimum on Ethereum. The protocol picks validators to propose and confirm blocks. A validator who approves conflicting blocks loses part of the deposit, which is called slashing.</p>
+      <p>Proof of stake uses a small fraction of the electricity of mining. Its critics point out that it pays the most to those who already hold the most coins, and that a few large staking services run a big share of validators.</p>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>Wallets: who holds the keys</h2><span class="small">Pick a situation and compare what happens to someone using an exchange account and to someone holding their own keys.</span></div>
+  <div class="panel">
+    <div class="seg" id="wallet-seg" style="max-width:720px"></div>
+    <div class="grid g2 mt" id="wallet-out"></div>
+  </div>
+
+  <div class="section-title"><h2>Forks: changing the rules</h2></div>
+  <div class="grid g3">
+    <div class="card"><h4>Soft fork</h4><p class="small" style="color:var(--ink-2)">Tightens the rules in a way older software still accepts. Bitcoin's SegWit (2017) and Taproot (2021) upgrades worked this way.</p></div>
+    <div class="card"><h4>Hard fork</h4><p class="small" style="color:var(--ink-2)">Changes the rules so older software rejects new blocks. Ethereum upgrades on a schedule this way. Its Pectra upgrade in May 2025 added EIP-7702, which attackers later used in the October 2026 Binance theft.</p></div>
+    <div class="card"><h4>Chain split</h4><p class="small" style="color:var(--ink-2)">When part of the community refuses an upgrade, two chains survive. Ethereum Classic (2016) and Bitcoin Cash (2017) came out of such splits, and coin holders ended up with coins on both chains.</p></div>
+  </div>
+</section>
+
+<!-- ============ 03 STABLECOINS ============ -->
+<section class="tab" id="tab-stable">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">Stablecoins</div>
+      <h2>A stablecoin works like a money-market fund with no deposit insurance</h2>
+      <p>A customer sends dollars to the issuer, the issuer creates the same number of tokens, and invests the dollars in reserves, mostly short-term US Treasury bills. The issuer keeps the interest and pays holders nothing. When someone returns tokens, the issuer destroys them and pays out dollars.</p>
+      <p>That promise of one-for-one redemption holds only as long as the reserves can be turned into cash quickly and at full value. When holders start to doubt it, they rush to redeem, and the issuer may have to sell assets at a loss. Economists call this a run. The lab on this tab lets you create one.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">The market today</div>
+      <div id="stable-mini"></div>
+      <p class="source-line">Supply on 16 Nov 2026 from <a href="https://stablecoininsider.org/stablecoin-supply-snapshot-2026-11-16/" target="_blank" rel="noopener">DefiLlama via Stablecoin Insider</a>.</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel"><div class="panel-head"><h4>Total stablecoin supply, US$ billion</h4></div><div class="chart" id="ch-supply"></div><p class="source-line" id="supply-src"></p></div>
+    <div class="panel"><div class="panel-head"><h4>Which blockchains carry stablecoins, US$ billion</h4></div><div class="chart" id="ch-chains"></div><p class="source-line">DefiLlama, 16 Nov 2026, via <a href="https://stablecoininsider.org/stablecoin-supply-snapshot-2026-11-16/" target="_blank" rel="noopener">Stablecoin Insider</a>. Tron carries most USDT used for cheap transfers in Asia and Africa.</p></div>
+  </div>
+
+  <div class="section-title"><h2>Lab: can the peg survive a run?</h2><span class="small">A stock-and-flow model in the style of system-dynamics tools. Boxes are stocks, pipes are flows, gold circles are the things you control.</span></div>
+  <div class="sim">
+    <div class="controls" id="run-controls">
+      <h4>Reserves and behaviour</h4>
+      <div class="preset-row" id="run-presets"></div>
+    </div>
+    <div class="stage">
+      <div class="panel"><div class="panel-head"><h4>The system</h4><div class="btn-row"><button class="btn primary" id="run-play">Play 30 days</button><button class="btn" id="run-stop">Show all</button></div></div><div class="sfd" id="run-sfd"></div></div>
+      <div class="panel"><div class="panel-head"><h4>Market price of one token (US$)</h4><span class="small" id="run-day"></span></div><div class="chart" id="run-price"></div></div>
+      <div class="panel"><div class="panel-head"><h4>Tokens outstanding and reserves left</h4></div><div class="legend" id="run-legend"></div><div class="chart" id="run-stocks"></div></div>
+      <div class="readout" id="run-readout"></div>
+      <div id="run-verdict"></div>
+      <div class="panel narrative" id="run-narr"></div>
+      <details class="method"><summary>How this model works</summary><div class="body" id="run-method"></div></details>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>The power to freeze</h2></div>
+  <div class="grid g2">
+    <div class="card tint-rose"><p>The smart contracts behind USDT and USDC let the issuer freeze any address. Tether and Circle use this power when law enforcement asks, most often US agencies. It helps recover stolen money: in the October 2026 Binance theft, about 44% of the loot was frozen soon after, much of it in stablecoins whose issuers blocked the addresses (<a href="https://coincub.com/?p=15119" target="_blank" rel="noopener">Coincub, citing Elliptic</a>).</p><p>It also means a company abroad, acting under foreign law, can freeze money held by an Indian or Sri Lankan family without any local court order.</p></div>
+    <div class="card"><h4>Types of stablecoins</h4><table class="tbl" id="stable-types"></table></div>
+  </div>
+</section>
+
+<!-- ============ 04 PAYMENTS ============ -->
+<section class="tab" id="tab-pay">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">Payments and remittances</div>
+      <h2>Sending money home is where digital currencies promise the most, and where the details matter</h2>
+      <p>India received a record $43.5 billion in personal transfers in January to March 2026 alone, up from $33.9 billion a year earlier (<a href="https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62890" target="_blank" rel="noopener">RBI</a>). Sri Lanka's workers sent home more than $7.6 billion in the first ten months of 2026, its strongest January to October on record (<a href="https://www.ft.lk/front-page/Record-workers-remittances-in-Oct-first-10-months/44-799827" target="_blank" rel="noopener">Daily FT, citing CBSL</a>). For both countries these flows support the balance of payments and the exchange rate.</p>
+      <p>According to the World Bank, sending $200 cost 6.49% on average around the world in early 2025, and 4.80% to South Asia, the cheapest region to receive money (<a href="https://remittanceprices.worldbank.org/sites/default/files/rpw_main_report_and_annex_q125_1_0.pdf" target="_blank" rel="noopener">Remittance Prices Worldwide</a>). The UN target is 3%. A stablecoin transfer can come in under that, but the fees at both ends, the exchange spread and India's 1% TDS all add up.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">Why payments are a network game</div>
+      <p class="small" style="color:var(--ink-2)">A payment method succeeds only when both payers and receivers take it up. Economists call this a two-sided market (<a href="https://doi.org/10.1162/154247603322493212" target="_blank" rel="noopener">Rochet and Tirole, 2003</a>). The network with the most users tends to win, because each new user makes it more useful to everyone else (<a href="https://www.jstor.org/stable/1814809" target="_blank" rel="noopener">Katz and Shapiro, 1985</a>).</p>
+      <p class="small" style="color:var(--ink-2)">UPI won this contest within India with zero merchant fees and public backing. That leaves little room at home for stablecoins or the e-rupee as everyday payment tools. Across borders, no single network dominates yet.</p>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>Calculator: what does it cost to send money home?</h2><span class="small">All fees are editable. Defaults are typical published ranges, so check them against your own corridor.</span></div>
+  <div class="sim">
+    <div class="controls" id="rem-controls"></div>
+    <div class="stage">
+      <div class="panel"><div class="panel-head"><h4>Cost of sending, by channel</h4><span class="small" id="rem-note"></span></div><div class="legend" id="rem-legend"></div><div class="chart" id="rem-bars"></div></div>
+      <div class="panel"><div class="panel-head"><h4>How cost changes with the amount you send (% of amount)</h4></div><div class="legend" id="rem-legend2"></div><div class="chart" id="rem-curve"></div><p class="small">Fixed fees weigh heavily on small transfers. That is why the World Bank reports costs for both $200 and $500, and why migrants who send small amounts often pay the most.</p></div>
+      <div class="panel narrative" id="rem-narr"></div>
+      <details class="method"><summary>How this calculator works</summary><div class="body" id="rem-method"></div></details>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>Which currency does the pricing?</h2></div>
+  <div class="grid g2">
+    <div class="card">
+      <p>A faster payment rail does not change the currency in which trade is priced. Gita Gopinath and co-authors show that most world trade is invoiced in dollars, so prices and trade volumes respond to the dollar's value more than to bilateral exchange rates (<a href="https://doi.org/10.1257/aer.20171201" target="_blank" rel="noopener">Dominant Currency Paradigm, 2020</a>). Dollar invoicing and dollar banking reinforce each other (<a href="https://doi.org/10.1093/qje/qjaa036" target="_blank" rel="noopener">Gopinath and Stein, 2021</a>).</p>
+      <p>People accept a form of money because they expect others to accept it, so the money already in wide use tends to stay in use (<a href="https://doi.org/10.1086/261634" target="_blank" rel="noopener">Kiyotaki and Wright, 1989</a>). A new rail can carry rupees or dirhams cheaply, but traders will keep quoting in dollars until enough of their partners switch too.</p>
+    </div>
+    <div class="card tint-teal">
+      <div class="grid g2">
+        <div class="stat" style="--accent:var(--teal)"><div class="v">89%</div><div class="l">of FX trades have the dollar on one side</div><div class="s">April 2025, <a href="https://www.bis.org/media-releases/20250930-global-fx-trading-hits-96-trillion-day-april-2025-and-otc-interest-rate-derivatives-surge-79" target="_blank" rel="noopener">BIS Triennial Survey</a></div></div>
+        <div class="stat" style="--accent:var(--teal)"><div class="v">$9.6 tn</div><div class="l">traded in FX markets each day</div><div class="s">April 2025, BIS</div></div>
+      </div>
+      <p class="small mt" style="color:var(--ink-2)">India has allowed trade settlement in rupees through Special Rupee Vostro Accounts since July 2022, and links UPI with fast-payment systems abroad. These steps work on the invoicing and settlement channels directly, which a new digital token alone does not.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 DOLLARISATION ============ -->
+<section class="tab" id="tab-dollar">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">Macro and monetary lab</div>
+      <h2>What happens when households start saving in digital dollars?</h2>
+      <p>A household choosing between a rupee deposit and a dollar stablecoin weighs return against risk. The rupee deposit earns interest. The stablecoin earns nothing, since the US GENIUS Act bars issuers from paying interest, but it protects savings if the rupee falls. Guillermo Calvo and Carlos Végh found that this kind of currency substitution rises with inflation and expected depreciation, and that it tends to persist after a country stabilises, because people who have switched see little reason to switch back (<a href="https://doi.org/10.5089/9781451845884.001" target="_blank" rel="noopener">IMF, 1992</a>).</p>
+      <p>Stablecoins make switching far easier than it used to be. A phone and a peer-to-peer trade are enough. Standard Chartered estimated in October 2025 that stablecoin savings in emerging markets could grow from about $173 billion to $1.22 trillion by 2028, about 2% of deposits across 16 vulnerable countries including India (<a href="https://investinglive.com/Cryptocurrency/standard-chartered-warns-of-a-us1tn-deposit-flight-from-em-banks-as-stablecoins-surge-20251008/amp" target="_blank" rel="noopener">Reuters, via investingLive</a>). This lab lets you explore how such a shift could unfold and what it does to monetary policy.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">Channels to watch</div>
+      <p class="small" style="color:var(--ink-2)"><b>Transmission:</b> money held in dollar tokens does not respond to the RBI's or the CBSL's policy rate. The bigger that share, the weaker the central bank's grip.<br><b>Reserves:</b> when people buy dollar tokens with rupees, part of that demand for dollars lands on the central bank's reserves.<br><b>Lender of last resort:</b> in a panic, the central bank can create rupees, but it cannot create dollars or USDT.</p>
+    </div>
+  </div>
+
+  <div class="sim">
+    <div class="controls" id="dol-controls">
+      <h4>Country and conditions</h4>
+      <div class="preset-row" id="dol-presets"></div>
+    </div>
+    <div class="stage">
+      <div class="panel"><div class="panel-head"><h4>The system</h4><div class="btn-row"><button class="btn primary" id="dol-play">Play 10 years</button><button class="btn" id="dol-stop">Show all</button></div></div><div class="sfd" id="dol-sfd"></div></div>
+      <div class="panel"><div class="panel-head"><h4>Share of household savings held in digital dollars (%)</h4><span class="small" id="dol-year"></span></div><div class="chart" id="dol-share"></div></div>
+      <div class="grid g2">
+        <div class="panel"><div class="panel-head"><h4>Monetary policy reach (%)</h4></div><div class="chart" id="dol-trans"></div><p class="small">Share of household money that still responds to the local policy rate.</p></div>
+        <div class="panel"><div class="panel-head"><h4>Cumulative drain on FX reserves (%)</h4></div><div class="chart" id="dol-drain"></div><p class="small">Dollar demand that the central bank ends up meeting, as a share of today's reserves.</p></div>
+      </div>
+      <div class="readout" id="dol-readout"></div>
+      <div id="dol-verdict"></div>
+      <div class="panel narrative" id="dol-narr"></div>
+      <details class="method" id="dol-method-box"><summary>How this model works</summary><div class="body" id="dol-method"></div></details>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>The impossible trinity, with a leak</h2><span class="small">Pick any two goals. A country cannot have all three at once.</span></div>
+  <div class="panel tri">
+    <div id="tri-svg"></div>
+    <div>
+      <div id="tri-text" class="narrative"></div>
+      <div class="ctrl mt"><label>Leakage through crypto and stablecoins <span class="val" id="tri-leak-v">20%</span></label><input type="range" id="tri-leak" min="0" max="100" value="20"><div class="hint">How much money can cross the border through digital tokens despite capital controls.</div></div>
+      <div id="tri-leak-text" class="verdict info"></div>
+      <p class="source-line">Robert Mundell, <a href="https://doi.org/10.2307/139336" target="_blank" rel="noopener">Capital Mobility and Stabilization Policy</a> (1963); Obstfeld, Shambaugh and Taylor, <a href="https://doi.org/10.1162/0034653054638300" target="_blank" rel="noopener">The Trilemma in History</a> (2005); Hélène Rey, <a href="https://www.nber.org/papers/w21162" target="_blank" rel="noopener">Dilemma not Trilemma</a> (2013).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 CBDC ============ -->
+<section class="tab" id="tab-cbdc">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">CBDC lab</div>
+      <h2>A central bank digital currency changes how money moves, and who holds the deposits</h2>
+      <p>A CBDC is a digital form of a country's own currency and a direct claim on its central bank, just like a banknote. It carries no credit risk. That safety is also its main risk to banks: in a scare, people might move their savings from bank deposits into central bank money with a few taps on a phone, and banks would have less to lend.</p>
+      <p>Todd Keister and Daniel Sanches show that a CBDC can make payments more efficient while drawing deposits away from banks and raising their funding costs (<a href="https://doi.org/10.1093/restud/rdac017" target="_blank" rel="noopener">Review of Economic Studies, 2023</a>). Jesús Fernández-Villaverde and co-authors show that in a panic the central bank could end up holding most deposits (<a href="https://www.nber.org/papers/w26753" target="_blank" rel="noopener">NBER, 2020</a>). This lab lets you design a CBDC and stress it.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">India's e-rupee so far</div>
+      <div class="chart" id="ch-erupee"></div>
+      <p class="source-line">Retail e-rupee in circulation, ₹ crore, end-March. RBI annual reports, via <a href="https://www.devdiscourse.com/article/business/3925952-decline-in-retail-cbdc-circulation-observed-for-fy26-despite-rbis-initiatives" target="_blank" rel="noopener">Devdiscourse</a>. Transactions passed 150 million by April 2026 (<a href="https://www.business-standard.com/finance/news/cbdc-volume-tops-150-million-value-exceeds-rs-34000-crore-126040801229_1.html" target="_blank" rel="noopener">Business Standard</a>).</p>
+    </div>
+  </div>
+  <div class="sim">
+    <div class="controls" id="cb-controls"><h4>Design choices</h4><div class="preset-row" id="cb-presets"></div></div>
+    <div class="stage">
+      <div class="panel"><div class="panel-head"><h4>Share of household deposits that move into CBDC (%)</h4><div class="btn-row"><button class="btn primary" id="cb-play">Play 3 years</button></div></div><div class="chart" id="cb-share"></div></div>
+      <div class="grid g2">
+        <div class="panel"><div class="panel-head"><h4>Bank lending capacity (start = 100)</h4></div><div class="chart" id="cb-lend"></div></div>
+        <div class="panel"><div class="panel-head"><h4>Rise in banks' funding cost (basis points)</h4></div><div class="chart" id="cb-cost"></div></div>
+      </div>
+      <div class="readout" id="cb-readout"></div>
+      <div class="panel narrative" id="cb-narr"></div>
+      <details class="method"><summary>How this model works</summary><div class="body" id="cb-method"></div></details>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>Across borders</h2></div>
+  <div class="grid g3">
+    <div class="card"><h4>Spillovers</h4><p class="small" style="color:var(--ink-2)">Massimo Ferrari Minesso, Arnaud Mehl and Livio Stracca find that a CBDC which foreigners can hold amplifies international spillovers and reduces monetary autonomy in other countries (<a href="https://doi.org/10.1016/j.jmoneco.2022.02.001" target="_blank" rel="noopener">Journal of Monetary Economics, 2022</a>). A widely used e-CNY abroad would therefore affect the policy room of countries such as India and Sri Lanka.</p></div>
+    <div class="card"><h4>mBridge</h4><p class="small" style="color:var(--ink-2)">The central banks of China, Hong Kong, Thailand and the UAE run mBridge for direct cross-border settlement. By early 2026 it had settled over 4,000 transactions worth about $55.5 billion, with the e-CNY making up about 95% (<a href="https://www.theblock.co/post/386057/china-led-cross-border-cbdc-platform-mbridge-surges-past-55-billion-in-transaction-volume-reuters" target="_blank" rel="noopener">The Block, citing Reuters</a>). Saudi Arabia left in September 2026.</p></div>
+    <div class="card"><h4>India's cross-border plans</h4><p class="small" style="color:var(--ink-2)">The RBI has joined two BIS projects, Rialto and Mandala, and plans bilateral and multilateral cross-border CBDC pilots in 2026-27 (<a href="https://www.business-standard.com/finance/news/rbi-cross-border-cbdc-pilots-digital-currency-2026-27-126052900721_1.html" target="_blank" rel="noopener">Business Standard</a>). UPI is a founding system in the BIS-initiated Project Nexus, which links national fast-payment systems.</p></div>
+  </div>
+</section>
+
+<!-- ============ 07 STAGES ============ -->
+<section class="tab" id="tab-stages">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">Policy by stage</div>
+      <h2>Different branches of economics help at different points in the life of a digital currency</h2>
+      <p>Microeconomics deals with firms, markets and individual choices: who earns the profit, who bears the risk, how competition works. Macroeconomics deals with growth, the balance of payments and capital flows. Monetary economics deals with who creates money and how interest rates reach the economy.</p>
+      <p>Click a stage below to see what policymakers need to decide there, through each of these lenses, and which papers to read.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">Colour key</div>
+      <p class="small"><span class="pill teal">Microeconomics</span> firms, markets, choices<br><br><span class="pill gold">Macroeconomics</span> growth, flows, balance of payments<br><br><span class="pill rose">Monetary</span> money creation, rates, the lender of last resort</p>
+    </div>
+  </div>
+  <div class="chain" id="stage-chain"></div>
+  <div id="stage-detail"></div>
+</section>
+
+<!-- ============ 08 GEO ============ -->
+<section class="tab" id="tab-geo">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">Geopolitics</div>
+      <h2>Whoever runs the payment rails can watch the money and switch it off</h2>
+      <p>Henry Farrell and Abraham Newman call this "weaponized interdependence" (<a href="https://doi.org/10.1162/isec_a_00351" target="_blank" rel="noopener">International Security, 2019</a>). A government that controls a central hub, such as SWIFT or dollar clearing in New York, can see payments flowing through it and can cut others off. The 2022 freeze of Russian central bank reserves showed reserve managers everywhere what that can mean (<a href="https://doi.org/10.1257/jep.37.1.31" target="_blank" rel="noopener">Cipriani, Goldberg and La Spada, 2023</a>).</p>
+      <p>Digital currencies move this contest onto new ground. Dollar stablecoins carry US law into every wallet that holds them, since their issuers can freeze tokens. Platforms such as mBridge try to build a hub outside US control. India and Sri Lanka need to decide how far to rely on either.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">Dollar share of world FX reserves</div>
+      <div class="chart" id="ch-cofer"></div>
+      <p class="source-line">IMF COFER, end-year, 2026 = Q2. Latest <a href="https://data.imf.org/en/news/imf-data-brief-september-30" target="_blank" rel="noopener">IMF data brief</a>. The renminbi held about 2% in 2026.</p>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>The main players and their aims</h2><span class="small">Governments, central banks and firms, and what their choices mean for India and Sri Lanka.</span></div>
+  <div class="countries" id="countries"></div>
+
+  <div class="section-title"><h2>Explorer: which world in 2030?</h2><span class="small">Set the strength of each force. The weights update, along with what each world would mean for India and Sri Lanka.</span></div>
+  <div class="sim">
+    <div class="controls" id="sc-controls"><h4>Forces shaping the system</h4><p class="small">−2 means the force weakens a lot; +2 means it grows a lot. Defaults reflect late-2026 trends.</p></div>
+    <div class="stage">
+      <div class="panel"><div class="panel-head"><h4>Relative weight of each world</h4></div><div class="chart" id="sc-bars"></div></div>
+      <div class="grid g2" id="sc-cards"></div>
+      <details class="method"><summary>How this explorer works</summary><div class="body" id="sc-method"></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 RISK ============ -->
+<section class="tab" id="tab-risk">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">Crime and security</div>
+      <h2>Illicit flows reached at least $154 billion in 2025, mostly through stablecoins</h2>
+      <p>Chainalysis found that illicit addresses received at least $154 billion in 2025, up from a revised $57 billion in 2024. Sanctioned entities accounted for about $104 billion, led by Russian-linked networks. Stablecoins made up 84% of illicit volume, while bitcoin's share fell to about 7%. Chainalysis still puts illicit activity at under 1% of all crypto transactions (<a href="https://www.theblock.co/post/384753/crypto-crime-150-billion-usd-2025-state-actors-scale-onchain-chainalysis" target="_blank" rel="noopener">The Block</a>; <a href="https://www.helpnetsecurity.com/2026/01/12/nation-state-crypto-crime-activity/" target="_blank" rel="noopener">Help Net Security</a>).</p>
+      <p>The largest thefts now come from the systems and people around a blockchain, such as signing services, vendor software and employees' laptops. On 29 October 2026, attackers took about $6.3 billion from Binance in roughly 20 minutes, the largest crypto theft on record.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">Illicit volume in 2025, US$ billion</div>
+      <div class="chart" id="ch-illicit"></div>
+      <p class="source-line">Chainalysis 2026 Crypto Crime Report. Categories overlap with laundering, which Chainalysis measures separately at $82 billion.</p>
+    </div>
+  </div>
+  <div class="panel"><div class="panel-head"><h4>Largest thefts, US$ million</h4><span class="small">Hover for how each one happened.</span></div><div class="chart" id="ch-hacks"></div><p class="source-line">Exchange statements and security-firm reports compiled by <a href="https://cointelegraph.com/news/recap-binances-record-63b-hack-unfolded" target="_blank" rel="noopener">Cointelegraph</a>, <a href="https://coincub.com/?p=15119" target="_blank" rel="noopener">Coincub</a>, <a href="https://cryptorank.io/news/feed/f3d85-crypto-hacks-in-first-half-of-2026" target="_blank" rel="noopener">CryptoRank</a>, <a href="https://www.business-standard.com/companies/start-ups/44-mn-loss-from-breach-to-be-absorbed-by-coindcx-says-ceo-sumit-gupta-125080300489_1.html" target="_blank" rel="noopener">Business Standard</a> and <a href="https://inc42.com/buzz/singapore-hc-approves-wazirxs-restructuring-plan-after-234-mn-hack/" target="_blank" rel="noopener">Inc42</a>.</p></div>
+
+  <div class="section-title"><h2>Lab: does laundering pay?</h2><span class="small">Gary Becker's economics of crime, applied to moving dirty money through crypto.</span></div>
+  <div class="sim">
+    <div class="controls" id="bk-controls"><h4>Enforcement settings</h4></div>
+    <div class="stage">
+      <div class="readout" id="bk-readout"></div>
+      <div class="panel"><div class="panel-head"><h4>Expected outcome for a launderer moving 100 units</h4></div><div class="chart" id="bk-bars"></div></div>
+      <div id="bk-verdict"></div>
+      <div class="panel narrative" id="bk-narr"></div>
+      <details class="method"><summary>How this model works</summary><div class="body" id="bk-method"></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 SOUTH ASIA ============ -->
+<section class="tab" id="tab-south">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">India and Sri Lanka</div>
+      <h2>Two neighbours, two starting points</h2>
+      <p>Crypto trading is legal in India, but no law regulates crypto as an asset. The government taxes gains at 30% with a 1% TDS on transfers, and since 2023 treats exchanges as reporting entities under the money-laundering law. The RBI has argued again in 2026 for a policy "leaning towards prohibition", while the finance ministry has preferred to tax and supervise. India's tax department estimated that nearly 39 million Indians traded crypto, holding about $2.1 billion at the end of May 2026 (<a href="https://www.emirates247.com/business/india-central-bank-backs-crypto-ban-as-tax-department-warns-of-evasion-risks/3408" target="_blank" rel="noopener">Reuters</a>).</p>
+      <p>Sri Lanka treats crypto as outside its regulated financial system and is now building rules for the firms that deal in it. In July 2026 the Cabinet named the Securities and Exchange Commission as the regulator for virtual asset service providers, within a structure coordinated by the Central Bank, its Financial Intelligence Unit and the Inland Revenue Department (<a href="https://dgi.gov.lk/images/2026/07/Cabinet_Decision_on_27.07.2026_English.pdf" target="_blank" rel="noopener">Cabinet decision</a>).</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">Sri Lanka's reserves in 2026, US$ billion</div>
+      <div class="chart" id="ch-slres"></div>
+      <p class="source-line">Gross official reserves including the PBOC swap. <a href="https://www.cbsl.gov.lk/en/node/20956" target="_blank" rel="noopener">CBSL External Sector Performance</a>.</p>
+    </div>
+  </div>
+  <div class="grid g4" id="south-stats"></div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="panel-head"><h4>India: how policy got here</h4></div><div class="timeline" id="tl-india"></div></div>
+    <div class="panel"><div class="panel-head"><h4>Sri Lanka: how policy got here</h4></div><div class="timeline" id="tl-sl"></div></div>
+  </div>
+
+  <div class="section-title"><h2>Lab: build a policy and see the trade-offs</h2><span class="small">Choose a setting for each lever. The shape shows how your package scores on six goals. The dashed outline shows India's current settings for comparison.</span></div>
+  <div class="sim">
+    <div class="controls" id="pol-controls"><h4>Policy levers</h4><div class="preset-row" id="pol-presets"></div></div>
+    <div class="stage">
+      <div class="grid g2">
+        <div class="panel"><div class="chart" id="pol-radar"></div></div>
+        <div class="panel"><div class="readout" id="pol-readout" style="grid-template-columns:1fr 1fr"></div><div id="pol-verdict" class="mt"></div></div>
+      </div>
+      <div class="panel narrative" id="pol-narr"></div>
+      <details class="method"><summary>How the scores work</summary><div class="body" id="pol-method"></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 PATHWAYS ============ -->
+<section class="tab" id="tab-path">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">Pathways and recommendations</div>
+      <h2>Your settings from the labs, brought together</h2>
+      <p>This page reads the current settings from every lab on the site and puts the results side by side. If you have not touched the labs yet, it uses their default settings, which reflect conditions in late 2026. Change something in any lab and come back here to see how the overall picture and the recommendations shift.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">How recommendations are chosen</div>
+      <p class="small" style="color:var(--ink-2)">Each recommendation below appears because a specific model result triggered it, and the reason appears right under it. The core recommendations at the bottom follow from the evidence across the whole site and hold under most settings.</p>
+    </div>
+  </div>
+  <div class="grid g3" id="path-summary"></div>
+  <div class="section-title"><h2>Recommendations triggered by your settings</h2></div>
+  <div class="panel"><ol class="recs" id="path-recs"></ol></div>
+  <div class="section-title"><h2>Core recommendations for India and Sri Lanka</h2></div>
+  <div class="grid g2" id="core-recs"></div>
+</section>
+
+<!-- ============ 12 SOURCES ============ -->
+<section class="tab" id="tab-sources">
+  <div class="lead">
+    <div class="intro">
+      <div class="kicker">Sources and method</div>
+      <h2>Where the numbers and ideas come from</h2>
+      <p>Data comes from official statistics wherever they exist: the IMF, the BIS, the World Bank, the RBI and the CBSL. Market figures for crypto come from on-chain data aggregators such as DefiLlama and CoinGecko, usually as reported by news outlets, and from blockchain analytics firms such as Chainalysis and Elliptic. These move quickly, so treat any crypto figure as a snapshot from late 2026.</p>
+      <p>The simulations are stylised models. Their structure follows published research, and the coefficients come from that research where it offers a number, or from judgement where it does not. Each lab says which is which. Use them to understand mechanisms and compare scenarios, and use the linked papers for precise estimates.</p>
+    </div>
+    <div class="aside">
+      <div class="kicker">Deploying this site</div>
+      <p class="small" style="color:var(--ink-2)">The site is plain HTML, CSS and JavaScript with no build step and no external libraries apart from Google Fonts. To publish it, push the folder to a GitHub repository and turn on GitHub Pages for the main branch.</p>
+    </div>
+  </div>
+  <div class="grid g2" id="sources-list"></div>
+</section>
+
+</main>
+<footer>Digital Money, Explained · An interactive explainer on digital currencies, their economics and geopolitics · Data as of November 2026 · Models are illustrative teaching tools</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/models.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
