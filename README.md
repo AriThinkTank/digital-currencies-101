@@ -1,6 +1,6 @@
 # Digital Money, Explained
 
-An interactive explainer on stablecoins, CBDCs and crypto, covering their economics, the monetary policy issues they raise, their geopolitics, and the policy choices facing India and Sri Lanka. It has twelve tabs, five simulations, a scenario explorer, a policy builder and a pathways page that brings the lab results together.
+An interactive explainer on stablecoins, CBDCs and crypto, covering their economics, the monetary policy issues they raise, their geopolitics, and the policy choices facing governments, with India as a worked example. It has twelve tabs, five simulations, a scenario explorer, a policy builder and a pathways page that brings the lab results together.
 
 ## Run it locally
 

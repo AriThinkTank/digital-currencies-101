@@ -70,7 +70,7 @@ function renderStart(){
       d: "No company or government stands behind bitcoin. Its value depends entirely on what buyers will pay, which is why its price fell from above $126,000 in October 2025 to about $65,000 in mid-November 2026. Most holders treat it as a speculative store of value, and few use it to pay for things." },
     { k: "stable", t: "Stablecoin", s: "USDT, USDC", c: COL.rose, ico: "$",
       issuer: "A private company", ledger: "Public blockchain", stable: "Pegged, usually to the US dollar", ex: "USDT (Tether), USDC (Circle)",
-      d: "A private company promises that one token is worth one US dollar and backs that promise with reserves. Stablecoins move on public blockchains, so anyone with a phone can hold dollars without a US bank account. That is what makes them both useful and a concern for central banks in countries like India and Sri Lanka." },
+      d: "A private company promises that one token is worth one US dollar and backs that promise with reserves. Stablecoins move on public blockchains, so anyone with a phone can hold dollars without a US bank account. That is what makes them both useful and a concern for central banks in emerging economies." },
     { k: "rcbdc", t: "Retail CBDC", s: "e-rupee, e-CNY", c: COL.teal, ico: "e₹",
       issuer: "The central bank, for the public", ledger: "Ledger run by or for the central bank", stable: "Yes, it is the national currency", ex: "Retail e-rupee, China's e-CNY",
       d: "A digital banknote. It is a direct claim on the central bank, so it carries no risk that a bank fails. Because it is the national currency, it does nothing by itself to reduce dependence on the dollar at home. Its effects come from design choices such as interest, holding limits and privacy." },
@@ -302,7 +302,7 @@ function renderStable(){
     else if (r.verdict === "wobbled") t += `<p>The price dipped to $${r.minPrice.toFixed(3)} but the run burned out before reserves ran dry. ${p.backstopDay > 0 ? "The backstop on day " + p.backstopDay + " mattered: once the issuer could borrow against its less liquid assets, the market stopped pricing a fire sale and the price returned to $1." : "Good disclosure and a small shock kept panic in check."}</p>`;
     else t += `<p>The run passed without a discount. Holders who redeemed got $1, and the rest saw no reason to follow.</p>`;
     t += `<p><b>What drives the result.</b> Try raising the panic setting while lowering disclosure, and the same reserves that held before will break. Then add a backstop and watch the price recover. Gary Gorton and Jeffery Zhang argue in ${link("https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3888752", "Taming Wildcat Stablecoins")} that private money stays at par only when holders accept it without asking questions, which usually needs public backing or bank-style rules.</p>`;
-    t += `<p><b>Why this matters for India and Sri Lanka.</b> Families who hold USDT have no deposit insurance and no access to the RBI or the CBSL as lender of last resort. If a large dollar stablecoin breaks, the losses land on households, and a run on a large issuer would also force sales of US Treasury bills, which affects borrowing costs everywhere. The BIS argues in its ${link("https://www.bis.org/publ/arpdf/ar2025e3.htm", "2025 Annual Economic Report")} that stablecoins fall short of the standards for sound money for exactly these reasons.</p>`;
+    t += `<p><b>Why this matters for emerging economies.</b> Families who hold USDT have no deposit insurance and no access to their own central bank as lender of last resort. If a large dollar stablecoin breaks, the losses land on households, and a run on a large issuer would also force sales of US Treasury bills, which affects borrowing costs everywhere. The BIS argues in its ${link("https://www.bis.org/publ/arpdf/ar2025e3.htm", "2025 Annual Economic Report")} that stablecoins fall short of the standards for sound money for exactly these reasons.</p>`;
     $("#run-narr").innerHTML = t;
   }
   $("#run-method").innerHTML = `
@@ -339,19 +339,19 @@ function renderStable(){
 function renderPay(){
   const ctr = $("#rem-controls");
   ctr.innerHTML = `<h4>Your transfer</h4>`;
-  let dest = "India", countTDS = true;
+  let dest = "tds", countTDS = true;
   const amt = slider(ctr, { id: "rem-amt", label: "Amount sent (US$)", min: 50, max: 2000, step: 10, value: 500, fmt: v => "$" + v, onInput: run });
   const destWrap = document.createElement("div"); destWrap.className = "ctrl";
-  destWrap.innerHTML = `<label>Sending to</label><div class="seg" id="rem-dest"><button class="on">India</button><button>Sri Lanka</button></div>`;
+  destWrap.innerHTML = `<label>Receiving country's tax on selling crypto</label><div class="seg" id="rem-dest"><button class="on" data-d="tds">1% TDS (as in India)</button><button data-d="none">No transaction tax</button></div>`;
   ctr.appendChild(destWrap);
-  $$("#rem-dest button").forEach(b => b.addEventListener("click", () => { $$("#rem-dest button").forEach(x => x.classList.remove("on")); b.classList.add("on"); dest = b.textContent; run(); }));
-  const tg = document.createElement("label"); tg.className = "toggle"; tg.innerHTML = `<input type="checkbox" id="rem-tds" checked> Count India's 1% TDS as a cost`;
+  $$("#rem-dest button").forEach(b => b.addEventListener("click", () => { $$("#rem-dest button").forEach(x => x.classList.remove("on")); b.classList.add("on"); dest = b.dataset.d; run(); }));
+  const tg = document.createElement("label"); tg.className = "toggle"; tg.innerHTML = `<input type="checkbox" id="rem-tds" checked> Count the TDS as a cost`;
   ctr.appendChild(tg);
   $("#rem-tds").addEventListener("change", e => { countTDS = e.target.checked; run(); });
   const fees = [
     { name: "Bank wire", color: COL.slate, fees: [{ name: "Fixed fee", fixed: 20 }, { name: "FX margin", pct: 2.5 }] },
     { name: "Digital transfer firm", color: COL.teal, fees: [{ name: "Fixed fee", fixed: 3 }, { name: "FX margin", pct: 1.0 }] },
-    { name: "Stablecoin route", color: COL.rose, fees: [{ name: "Buy USDT (on-ramp)", pct: 0.6 }, { name: "Network fee", fixed: 1 }, { name: "Sell USDT for local currency", pct: 0.6 }, { name: "Gap vs official rate", pct: 1.0 }, { name: "TDS (India only)", pct: 1.0, kind: "tds" }] },
+    { name: "Stablecoin route", color: COL.rose, fees: [{ name: "Buy USDT (on-ramp)", pct: 0.6 }, { name: "Network fee", fixed: 1 }, { name: "Sell USDT for local currency", pct: 0.6 }, { name: "Gap vs official rate", pct: 1.0 }, { name: "TDS on sale", pct: 1.0, kind: "tds" }] },
     { name: "CBDC corridor (pilot)", color: COL.plum, fees: [{ name: "Fixed fee", fixed: 0.5 }, { name: "FX margin", pct: 0.3 }] }
   ];
   const feeBox = document.createElement("div");
@@ -371,7 +371,7 @@ function renderPay(){
   C.legend($("#rem-legend"), [{ name: "World Bank global average, $200 (6.49%)", color: COL.gold }, { name: "South Asia average (4.80%)", color: COL.teal }, { name: "UN target (3%)", color: COL.green }]);
 
   function chans(){
-    return fees.map(ch => ({ ...ch, fees: ch.fees.filter(f => !(f.kind === "tds" && dest !== "India")) }));
+    return fees.map(ch => ({ ...ch, fees: ch.fees.filter(f => !(f.kind === "tds" && dest !== "tds")) }));
   }
   function run(){
     const a = amt.get();
@@ -384,12 +384,12 @@ function renderPay(){
     C.line($("#rem-curve"), { labels: amounts.map(x => "$" + x), series: series.map(z => ({ ...z, values: z.values.map(v => Math.min(v, 25)) })), yMin: 0, yMax: 25, tickEvery: 6, yFmt: v => v.toFixed(0) + "%", refLines: [{ y: 3, label: "UN target 3%", color: COL.green }], height: 220, tipFmt: v => v.toFixed(2) + "%" });
     const best = rows.slice().sort((x, y) => x.pct - y.pct)[0];
     const sc = rows.find(r => r.name === "Stablecoin route");
-    $("#rem-note").textContent = `Sending $${a} to ${dest}`;
-    let t = `<p>For $${a} sent to ${dest}, the cheapest channel with these fees is the <b>${best.name}</b> at ${best.pct.toFixed(2)}%, so the family receives about $${best.received.toFixed(0)} in value. The stablecoin route costs ${sc.pct.toFixed(2)}%.</p>`;
+    $("#rem-note").textContent = `Sending $${a}`;
+    let t = `<p>For $${a} sent home, the cheapest channel with these fees is the <b>${best.name}</b> at ${best.pct.toFixed(2)}%, so the family receives about $${best.received.toFixed(0)} in value. The stablecoin route costs ${sc.pct.toFixed(2)}%.</p>`;
     t += `<table class="tbl"><tr><th>Channel</th><th>Cost breakdown</th><th class="num">Total</th><th class="num">Received</th></tr>${rows.map(r => `<tr><td style="color:${r.color};font-weight:600">${r.name}</td><td>${r.parts.map(p => `${p.name}: $${p.cost.toFixed(2)}${p.kind === "tds" && !countTDS ? " (not counted)" : ""}`).join("<br>")}</td><td class="num">${r.pct.toFixed(2)}%</td><td class="num">$${r.received.toFixed(2)}</td></tr>`).join("")}</table>`;
-    if (dest === "India") t += `<p>The 1% TDS on selling crypto in India is a tax deducted at source, which the recipient can claim back against tax due when filing a return. For a family that pays little or no income tax, it ties up money for months and many never claim it, which is why the calculator lets you count it as a cost. The 30% tax on gains matters little here, since a stablecoin bought and sold within a day barely changes in value.</p>`;
-    else t += `<p>Sri Lanka has no TDS on crypto, but no licensed exchanges either. The Central Bank has authorised no crypto exchanges or trading platforms, so a recipient who sells USDT uses unregulated or offshore platforms and has no consumer protection if something goes wrong.</p>`;
-    t += `<p><b>The bigger picture.</b> Remittances support both countries' balance of payments. When a family converts the money into rupees through a bank, the dollars flow into the formal system and, in part, into central bank reserves. When the money arrives as USDT and the family keeps it, or sells it to another person who wants dollars, those dollars never reach the banking system. Reports on Sri Lanka's record 2026 inflows point to greater use of formal transfer channels, which is the flow that informal stablecoin routes could reduce.</p>`;
+    if (dest === "tds") t += `<p>A TDS on selling crypto, such as India's 1%, is a tax deducted at source that the recipient can claim back against tax due when filing a return. For a family that pays little or no income tax, it ties up money for months and many never claim it, which is why the calculator lets you count it as a cost. A tax on gains matters little here, since a stablecoin bought and sold within a day barely changes in value.</p>`;
+    else t += `<p>Without a transaction tax the stablecoin route gets cheaper, but in many countries recipients have no licensed exchange to sell on. They use unregulated or offshore platforms and have no consumer protection if something goes wrong.</p>`;
+    t += `<p><b>The bigger picture.</b> Remittances support the balance of payments of most receiving countries. When a family converts the money into local currency through a bank, the dollars flow into the formal system and, in part, into central bank reserves. When the money arrives as USDT and the family keeps it, or sells it to another person who wants dollars, those dollars never reach the banking system, and the central bank loses part of a dependable inflow.</p>`;
     $("#rem-narr").innerHTML = t;
   }
   $("#rem-method").innerHTML = `<p>For each channel the calculator adds up fixed fees and percentage charges:</p>
@@ -415,14 +415,14 @@ function renderDollar(){
     ["stress", "Stress in local banks", 0, 1, 0.05, 0.1, v => pct(v), "Fear of bank failures or deposit freezes."],
     ["localAlt", "Quality of local digital money", 0, 1, 0.05, 0.7, v => pct(v), "How good UPI, e-rupee or local-currency tokens are for savers and senders."],
     ["s0", "Starting share in digital dollars", 0, 0.05, 0.0005, 0.001, v => pct(v, 2), "India's crypto holdings of about $2.1 bn are well under 0.1% of bank deposits."],
-    ["depToRes", "Bank deposits as a multiple of FX reserves", 1, 15, 0.25, 3.75, v => num(v, 2) + "×", "India: about 3.75× (₹254 lakh crore deposits vs ₹67.6 lakh crore reserves). Sri Lanka: about 9×."],
+    ["depToRes", "Bank deposits as a multiple of FX reserves", 1, 15, 0.25, 3.75, v => num(v, 2) + "×", "India: about 3.75× (₹254 lakh crore deposits vs ₹67.6 lakh crore reserves). Economies with thin reserves can reach 9× or more."],
     ["cbShare", "Share of dollar demand the central bank meets", 0, 1, 0.05, 0.3, v => pct(v), "The rest comes from remittances or existing dollars that never pass through the banking system."]
   ];
   defs.forEach(d => { P[d[0]] = slider(ctr, { id: "dol-" + d[0], label: d[1], min: d[2], max: d[3], step: d[4], value: d[5], fmt: d[6], hint: d[7], onInput: () => { clearPresetHighlight("dol-presets"); run(); } }); });
   const presets = [
-    { name: "India today", v: { dep: 3, infl: 2, rr: 1.5, access: .5, enforce: .4, stress: .1, localAlt: .7, s0: .001, depToRes: 3.75, cbShare: .3 } },
-    { name: "Sri Lanka today", v: { dep: 6.8, infl: 1, rr: 2, access: .45, enforce: .35, stress: .15, localAlt: .5, s0: .003, depToRes: 9, cbShare: .3 } },
-    { name: "Sri Lanka, 2022-style crisis", v: { dep: 40, infl: 45, rr: -5, access: .6, enforce: .2, stress: .8, localAlt: .3, s0: .003, depToRes: 9, cbShare: .3 } },
+    { name: "Low pressure (India today)", v: { dep: 3, infl: 2, rr: 1.5, access: .5, enforce: .4, stress: .1, localAlt: .7, s0: .001, depToRes: 3.75, cbShare: .3 } },
+    { name: "Moderate pressure, thin reserves", v: { dep: 6.8, infl: 1, rr: 2, access: .45, enforce: .35, stress: .15, localAlt: .5, s0: .003, depToRes: 9, cbShare: .3 } },
+    { name: "Currency crisis", v: { dep: 40, infl: 45, rr: -5, access: .6, enforce: .2, stress: .8, localAlt: .3, s0: .003, depToRes: 9, cbShare: .3 } },
     { name: "Strict controls", v: { dep: 3, infl: 2, rr: 1.5, access: .2, enforce: .9, stress: .1, localAlt: .7, s0: .001, depToRes: 3.75, cbShare: .3 } },
     { name: "Open access, weak local options", v: { dep: 4, infl: 3, rr: .5, access: .9, enforce: .1, stress: .2, localAlt: .3, s0: .001, depToRes: 3.75, cbShare: .4 } }
   ];
@@ -508,7 +508,7 @@ function renderDollar(){
       <tr><td>Expected depreciation</td><td class="num">1.0</td><td>It is the direct return from holding dollars, so one point of expected depreciation adds one point of pull.</td></tr>
       <tr><td>Inflation gap</td><td class="num">0.5</td><td>Part of the inflation gap is already in expected depreciation, so it gets half weight to avoid counting it twice.</td></tr>
       <tr><td>Real deposit rate</td><td class="num">0.8</td><td>The reward for staying in local currency. Slightly under one, because interest income is taxed and dollar tokens carry their own risks.</td></tr>
-      <tr><td>Access, stress, enforcement, local alternative</td><td class="num">4, 6, 5, 3</td><td>Scored from 0 to 1. The weights make a full swing in each equal to a 3 to 6 point change in returns. Bank stress gets the largest weight because fear for deposits drove the sharpest episodes of dollarisation. These are judgement calls, set so that the Sri Lanka crisis preset produces dollar shares close to those seen in heavily dollarised economies, where foreign-currency deposits have often passed half of all deposits (${link("https://doi.org/10.1111/j.1468-0327.2006.00153.x", "Levy Yeyati, 2006")}).</td></tr></table>
+      <tr><td>Access, stress, enforcement, local alternative</td><td class="num">4, 6, 5, 3</td><td>Scored from 0 to 1. The weights make a full swing in each equal to a 3 to 6 point change in returns. Bank stress gets the largest weight because fear for deposits drove the sharpest episodes of dollarisation. These are judgement calls, set so that the currency-crisis preset produces dollar shares close to those seen in heavily dollarised economies, where foreign-currency deposits have often passed half of all deposits (${link("https://doi.org/10.1111/j.1468-0327.2006.00153.x", "Levy Yeyati, 2006")}).</td></tr></table>
       <p><b>Step 2: the ceiling.</b></p>
       <div class="formula">S* = 0.6 × (1 − e<sup>−N/40</sup>)</div>
       <p>The ceiling rises with the pull but flattens out, and never passes 60%, because some savings always stay local for taxes, wages and daily spending. The scale of 40 sets how quickly the ceiling approaches that limit. Here S* = ${pct(r.Sstar, 2)}.</p>
@@ -516,7 +516,7 @@ function renderDollar(){
       <div class="formula">Δs = (p + q × s/S*) × (S* − s) × Δt &nbsp;&nbsp; with p = 0.03, q = 0.38 a year</div>
       <p>Frank Bass's ${link("https://doi.org/10.1287/mnsc.15.5.215", "1969 model")} splits adoption into people who start on their own (p) and people who copy others (q). The values 0.03 and 0.38 are the averages that ${link("https://doi.org/10.2307/3172763", "Sultan, Farley and Lehmann (1990)")} found across 213 studies of new products. The copying term is the network effect: the more people already hold dollars, the faster others follow.</p>
       <p><b>Step 4: slow unwinding.</b> If conditions improve and the ceiling falls below the current share, the share moves back at 20% of the gap a year. This captures the persistence that ${link("https://doi.org/10.5089/9781451845884.001", "Calvo and Végh (1992)")} describe.</p>
-      <p><b>Step 5: outputs.</b> Policy reach = 1 − s. Reserve drain = (s − s<sub>0</sub>) × (deposits ÷ reserves) × (share met by the central bank). Deposit and reserve figures: India ₹253.77 lakh crore deposits (${link(D.india.depositsSource, "RBI, Dec 2025")}) against reserves of $719.5 billion, or about ₹67.6 lakh crore (${link(D.india.reservesSource, "RBI, Nov 2026")}); Sri Lanka Rs 20.6 trillion deposits (${link(D.sriLanka.depositsSource, "CBSL, June 2026")}) against $6.9 billion reserves.</p>`;
+      <p><b>Step 5: outputs.</b> Policy reach = 1 − s. Reserve drain = (s − s<sub>0</sub>) × (deposits ÷ reserves) × (share met by the central bank). Deposit and reserve figures: India ₹253.77 lakh crore deposits (${link(D.india.depositsSource, "RBI, Dec 2025")}) against reserves of $719.5 billion, or about ₹67.6 lakh crore (${link(D.india.reservesSource, "RBI, Nov 2026")}).</p>`;
     $("#dol-build").addEventListener("click", () => {
       const terms = $$("#dol-formula .term"); terms.forEach(x => x.classList.remove("hl"));
       terms.forEach((x, i) => setTimeout(() => { terms.forEach(y => y.classList.remove("hl")); x.classList.add("hl"); }, i * 900));
@@ -549,7 +549,7 @@ function renderDollar(){
     let t;
     if (has("cap") && has("mon")) t = "<b>Free capital flows and your own monetary policy.</b> The exchange rate has to float. This is roughly the US, the euro area and the UK. India is close to this corner but manages capital flows and smooths the rupee, which keeps some control over both.";
     else if (has("fix") && has("cap")) t = "<b>A fixed exchange rate and free capital flows.</b> Interest rates have to follow the anchor currency, so there is no independent monetary policy. Hong Kong's peg to the US dollar works this way.";
-    else t = "<b>A fixed or tightly managed exchange rate and your own monetary policy.</b> Capital flows have to be controlled. China has long operated near this corner, and Sri Lanka relied on controls during its 2022 crisis.";
+    else t = "<b>A fixed or tightly managed exchange rate and your own monetary policy.</b> Capital flows have to be controlled. China has long operated near this corner, and several countries have relied on tight controls during currency crises.";
     $("#tri-text").innerHTML = `<p>${t}</p><p class="small">Click a corner to swap it in.</p>`;
   }
   function leakText(){
@@ -629,7 +629,7 @@ function renderCBDC(){
 const STAGES = [
   { t: "Create and issue", d: "Mining, minting, issuing",
     micro: `Who earns the income from creating money? Economists call it seigniorage. A stablecoin issuer earns it the same way a central bank does: it holds interest-bearing Treasury bills and pays holders nothing. The issuer wants to grow supply and hold higher-yielding reserves, while holders want safety. That principal-agent problem explains why the GENIUS Act and MiCA spell out what reserves may contain.`,
-    macro: `When Indians or Sri Lankans hold USDT, the interest on the backing goes to the issuer, and demand for Treasury bills lowers US borrowing costs. Stablecoin inflows push three-month bill yields down by about 4 basis points within ten days (${link("https://www.bis.org/publ/work1270.htm", "Ahmed and Aldasoro, BIS 2025")}). Holders abroad are, in effect, lending to the US government at zero interest.`,
+    macro: `When households in emerging economies hold USDT, the interest on the backing goes to the issuer, and demand for Treasury bills lowers US borrowing costs. Stablecoin inflows push three-month bill yields down by about 4 basis points within ten days (${link("https://www.bis.org/publ/work1270.htm", "Ahmed and Aldasoro, BIS 2025")}). Holders abroad are, in effect, lending to the US government at zero interest.`,
     mon: `Commercial banks create most money when they lend (${link("https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy", "McLeay, Radia and Thomas, 2014")}). A fully backed stablecoin creates no new credit, which makes it close to "narrow banking". Private money has a mixed record: ${link("https://iea.org.uk/publications/research/denationalisation-of-money-the-argument-refined", "Hayek (1976)")} argued for it, while ${link("https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3888752", "Gorton and Zhang (2021)")} compare stablecoins to the unstable banknotes of the US free-banking era.`,
     read: [["Schilling and Uhlig, Some simple bitcoin economics (2019)", "https://doi.org/10.1016/j.jmoneco.2019.07.002"]] },
   { t: "Record and validate", d: "Blocks and consensus",
@@ -649,7 +649,7 @@ const STAGES = [
     read: [] },
   { t: "Pay and send", d: "Payments, remittances",
     micro: `Payments are two-sided markets (${link("https://doi.org/10.1162/154247603322493212", "Rochet and Tirole, 2003")}) with strong network effects (${link("https://www.jstor.org/stable/1814809", "Katz and Shapiro, 1985")}). UPI won the domestic contest; cross-border payments remain open, with average costs of 6.49% for $200 (${link(D.remitCosts.source.url, "World Bank")}).`,
-    macro: `Remittances support both countries' balance of payments. If more arrive as stablecoins that families keep in dollars, fewer dollars reach banks and the central bank.`,
+    macro: `Remittances support the balance of payments of most receiving countries. If more arrive as stablecoins that families keep in dollars, fewer dollars reach banks and the central bank.`,
     mon: `Most trade is invoiced in dollars (${link("https://doi.org/10.1257/aer.20171201", "Gopinath et al., 2020")}), and dollar invoicing and banking reinforce each other (${link("https://doi.org/10.1093/qje/qjaa036", "Gopinath and Stein, 2021")}). A faster rail does not change the currency of pricing by itself.`,
     read: [["Kiyotaki and Wright, On Money as a Medium of Exchange (1989)", "https://doi.org/10.1086/261634"]] },
   { t: "Save", d: "Currency substitution",
@@ -695,26 +695,26 @@ function renderGeo(){
   const cp = D.cofer.points;
   C.line($("#ch-cofer"), { labels: cp.map(p => p[0] === 2026.5 ? "2026 Q2" : String(p[0])), series: [{ name: "Dollar share", color: COL.slate, values: cp.map(p => p[1]), area: true }], yMin: 50, yMax: 75, yFmt: v => v.toFixed(0) + "%", height: 190, tickEvery: 5, tipFmt: v => v.toFixed(1) + "%" });
   const actors = [
-    { n: "United States", tag: ["rose", "Rule-setter"], aim: "Extend the dollar's reach through private stablecoins.", tools: "GENIUS Act (July 2025), a January 2025 executive order barring a US CBDC, sanctions, the power of US issuers to freeze tokens.", impact: "Dollar stablecoins give Indian and Sri Lankan households easy access to dollars, which can deepen dollar dependence and expose holders to US enforcement." },
+    { n: "United States", tag: ["rose", "Rule-setter"], aim: "Extend the dollar's reach through private stablecoins.", tools: "GENIUS Act (July 2025), a January 2025 executive order barring a US CBDC, sanctions, the power of US issuers to freeze tokens.", impact: "Dollar stablecoins give households abroad easy access to dollars, which can deepen dollar dependence and expose holders to US enforcement." },
     { n: "China", tag: ["gold", "Rival rail-builder"], aim: "Build settlement channels outside US reach and expand renminbi use.", tools: "e-CNY, refocused on cross-border wholesale settlement in January 2026; mBridge, where the e-CNY makes up about 95% of volume; CIPS.", impact: "Lower dependence on the dollar through these rails could mean new dependence on infrastructure that the People's Bank of China leads." },
-    { n: "European Union", tag: ["teal", "Gatekeeper"], aim: "Protect the euro's role and consumer safety at home.", tools: "MiCA, fully in force since 1 July 2026, with 244 licensed service providers; limits on non-euro stablecoins for payments; a planned digital euro.", impact: "Shows a licensing model that India and Sri Lanka can study. USDT is no longer offered on EU-regulated platforms." },
-    { n: "Gulf states", tag: ["slate", "Swing participants"], aim: "Diversify settlement options for trade with Asia.", tools: "The UAE runs mBridge with China, Hong Kong and Thailand. Saudi Arabia joined in 2024 and left in September 2026.", impact: "The Gulf is the main source of remittances to both India and Sri Lanka, so Gulf payment choices shape these corridors directly." },
-    { n: "Russia and North Korea", tag: ["red", "Evasion users"], aim: "Move money around sanctions.", tools: "A rouble-linked stablecoin, A7A5; North Korean hacking groups behind the Bybit and Binance thefts.", impact: "Drives tougher global AML standards that India and Sri Lanka must meet, and raises the stakes of weak supervision." },
+    { n: "European Union", tag: ["teal", "Gatekeeper"], aim: "Protect the euro's role and consumer safety at home.", tools: "MiCA, fully in force since 1 July 2026, with 244 licensed service providers; limits on non-euro stablecoins for payments; a planned digital euro.", impact: "Shows a licensing model that other countries can study. USDT is no longer offered on EU-regulated platforms." },
+    { n: "Gulf states", tag: ["slate", "Swing participants"], aim: "Diversify settlement options for trade with Asia.", tools: "The UAE runs mBridge with China, Hong Kong and Thailand. Saudi Arabia joined in 2024 and left in September 2026.", impact: "The Gulf is a main source of remittances to South Asia, so Gulf payment choices shape these corridors directly." },
+    { n: "Russia and North Korea", tag: ["red", "Evasion users"], aim: "Move money around sanctions.", tools: "A rouble-linked stablecoin, A7A5; North Korean hacking groups behind the Bybit and Binance thefts.", impact: "Drives tougher global AML standards that every country must meet, and raises the stakes of weak supervision." },
     { n: "Multilateral bodies", tag: ["plum", "Standard-setters"], aim: "Set common rules so risk does not move to the weakest jurisdiction.", tools: "FATF standards and the travel rule; FSB recommendations; Basel bank rules; BIS projects such as Nexus, Agorá and Mandala.", impact: "India joined BIS projects Rialto and Mandala. FATF ratings affect borrowing costs for the whole economy." },
-    { n: "India", tag: ["teal", "Cautious builder"], aim: "Keep monetary control while expanding UPI and rupee use abroad.", tools: "Taxation and AML rules for crypto; the e-rupee; rupee trade settlement through Vostro accounts since 2022; UPI links abroad and Project Nexus.", impact: "Large enough to shape regional rules. The RBI favours a stance leaning towards prohibition, while the finance ministry has preferred tax and supervision." },
-    { n: "Sri Lanka", tag: ["gold", "Rule-building"], aim: "Meet FATF standards and protect scarce reserves after the 2022 crisis.", tools: "VASP regime with the SEC as regulator (Cabinet decision, July 2026); amendments to bring VASPs under the FIU; capital controls.", impact: "With reserves of about $6.9 billion and deposits about nine times that, even a small shift into dollar tokens matters." },
-    { n: "Private issuers and exchanges", tag: ["rose", "Gatekeepers in practice"], aim: "Grow market share and profit from reserve income.", tools: "Tether and Circle hold about 85% of stablecoin supply; Binance, Coinbase and others run the main exchanges.", impact: "Their freeze decisions, listing choices and security practices affect South Asian users directly, often under foreign law." }
+    { n: "Large emerging economies (India as example)", tag: ["teal", "Cautious builders"], aim: "Keep monetary control while expanding UPI and rupee use abroad.", tools: "Taxation and AML rules for crypto; the e-rupee; rupee trade settlement through Vostro accounts since 2022; UPI links abroad and Project Nexus.", impact: "Large enough to shape regional rules. The RBI favours a stance leaning towards prohibition, while the finance ministry has preferred tax and supervision." },
+    { n: "Smaller, reserve-constrained economies", tag: ["gold", "Most exposed"], aim: "Meet FATF standards and protect scarce reserves.", tools: "New VASP licensing regimes, often driven by FATF reviews; capital controls; IMF programmes.", impact: "Where bank deposits are many times reserves, even a small shift into dollar tokens matters. Standard Chartered's list of 16 vulnerable countries includes Egypt, Pakistan and Turkey." },
+    { n: "Private issuers and exchanges", tag: ["rose", "Gatekeepers in practice"], aim: "Grow market share and profit from reserve income.", tools: "Tether and Circle hold about 85% of stablecoin supply; Binance, Coinbase and others run the main exchanges.", impact: "Their freeze decisions, listing choices and security practices affect users everywhere, often under foreign law." }
   ];
-  $("#countries").innerHTML = actors.map(a => `<div class="country"><h4>${a.n}<span class="pill ${a.tag[0]}">${a.tag[1]}</span></h4><div class="row"><b>Aim:</b> ${a.aim}</div><div class="row"><b>Tools:</b> ${a.tools}</div><div class="row"><b>For India and Sri Lanka:</b> ${a.impact}</div></div>`).join("");
+  $("#countries").innerHTML = actors.map(a => `<div class="country"><h4>${a.n}<span class="pill ${a.tag[0]}">${a.tag[1]}</span></h4><div class="row"><b>Aim:</b> ${a.aim}</div><div class="row"><b>Tools:</b> ${a.tools}</div><div class="row"><b>For emerging economies:</b> ${a.impact}</div></div>`).join("");
 
   // scenario explorer
   const ctr = $("#sc-controls");
   const defaults = [1.5, 1, 1, 0.5, 0.5, 0];
   const S = M.DRIVERS.map((d, i) => slider(ctr, { id: "sc-" + i, label: d, min: -2, max: 2, step: 0.1, value: defaults[i], fmt: v => (v > 0 ? "+" : "") + v.toFixed(1), onInput: run }));
   const desc = {
-    A: { d: "USDT, USDC and other dollar tokens become the default way to hold and move dollars across emerging markets.", india: "Household access to dollars rises sharply. The RBI faces weaker transmission and has to rely on licensing and monitoring to keep visibility. Remittance costs fall, but more of the flow bypasses banks.", watch: "Stablecoin supply, the share held in emerging markets, the peer-to-peer USDT premium in rupees." },
-    B: { d: "The payment system splits into a US-led stablecoin bloc and a China-led bloc of CBDC rails such as mBridge.", india: "India and Sri Lanka come under pressure to choose. Using Chinese rails lowers dollar dependence but creates a new dependence. Sanctions risk rises for firms that connect to both.", watch: "mBridge membership and volumes, new sanctions on payment channels, renminbi share of reserves." },
-    C: { d: "Fast-payment systems link up across borders, and tokenised bank deposits settle against central bank money, keeping national currencies in place.", india: "The most favourable world for India: UPI links and Project Nexus carry rupee payments cheaply, and the RBI keeps control. Sri Lanka benefits if it joins regional links early.", watch: "Nexus go-live dates, UPI corridor volumes, Agorá results, remittance costs falling towards 3%." },
+    A: { d: "USDT, USDC and other dollar tokens become the default way to hold and move dollars across emerging markets.", india: "Household access to dollars rises sharply. Central banks face weaker transmission and has to rely on licensing and monitoring to keep visibility. Remittance costs fall, but more of the flow bypasses banks.", watch: "Stablecoin supply, the share held in emerging markets, the peer-to-peer USDT premium in rupees." },
+    B: { d: "The payment system splits into a US-led stablecoin bloc and a China-led bloc of CBDC rails such as mBridge.", india: "Emerging economies come under pressure to choose. Using Chinese rails lowers dollar dependence but creates a new dependence. Sanctions risk rises for firms that connect to both.", watch: "mBridge membership and volumes, new sanctions on payment channels, renminbi share of reserves." },
+    C: { d: "Fast-payment systems link up across borders, and tokenised bank deposits settle against central bank money, keeping national currencies in place.", india: "The most favourable world for most emerging economies: linked fast-payment systems such as UPI and Project Nexus carry local-currency payments cheaply, and central banks keep control. Smaller countries benefit most if they join regional links early.", watch: "Nexus go-live dates, UPI corridor volumes, Agorá results, remittance costs falling towards 3%." },
     D: { d: "No clear model wins. Rules differ by country, and adoption grows slowly after hacks and failures.", india: "Uncertainty persists. Offshore trading stays large, and regulators keep playing catch-up. Costly for innovation, but buys time to build capacity.", watch: "Repeated large hacks, delays in US market-structure law, the fate of India's discussion paper." }
   };
   function run(){
@@ -723,7 +723,7 @@ function renderGeo(){
     STATE.scen = r;
     C.hbar($("#sc-bars"), { items: r.map(s => ({ label: s.name, value: +(s.prob * 100).toFixed(1), color: s.color })), fmt: v => v.toFixed(0) + "%", max: 100, labelW: 180 });
     const sorted = r.slice().sort((a, b) => b.prob - a.prob);
-    $("#sc-cards").innerHTML = sorted.map((s, i) => `<div class="card" style="border-left:3px solid ${s.color}${i === 0 ? ";background:#fffdfb" : ""}"><h4>${s.name} <span class="pill">${(s.prob * 100).toFixed(0)}%</span></h4><p class="small" style="color:var(--ink-2)">${desc[s.id].d}</p><p class="small" style="color:var(--ink-2)"><b>For India and Sri Lanka:</b> ${desc[s.id].india}</p><p class="small"><b>Signs to watch:</b> ${desc[s.id].watch}</p></div>`).join("");
+    $("#sc-cards").innerHTML = sorted.map((s, i) => `<div class="card" style="border-left:3px solid ${s.color}${i === 0 ? ";background:#fffdfb" : ""}"><h4>${s.name} <span class="pill">${(s.prob * 100).toFixed(0)}%</span></h4><p class="small" style="color:var(--ink-2)">${desc[s.id].d}</p><p class="small" style="color:var(--ink-2)"><b>For emerging economies:</b> ${desc[s.id].india}</p><p class="small"><b>Signs to watch:</b> ${desc[s.id].watch}</p></div>`).join("");
   }
   $("#sc-method").innerHTML = `<p>This is a structured way to think through scenarios, of the kind used in scenario planning. It is not a forecast. Each world gets a score that adds up the forces you set, multiplied by weights that say how much each force favours that world:</p>
     <div class="formula">score<sub>world</sub> = base + Σ weight × force</div>
@@ -761,7 +761,7 @@ function renderRisk(){
     $("#bk-verdict").innerHTML = r.ev > 0 ? `<div class="verdict bad"><b>Laundering pays on average.</b> A rational launderer expects to keep ${r.ev.toFixed(0)} of every 100 units.</div>` : `<div class="verdict good"><b>Laundering does not pay on average.</b> The expected penalty outweighs the gain.</div>`;
     let t = `<p>Gary Becker's ${link("https://doi.org/10.1086/259394", "economic approach to crime")} treats crime as a choice that responds to the chance of being caught and the size of the penalty. Raising the penalty works only if the chance of detection is meaningful: with detection at ${pct(r.pd, 1)}, the penalty would need to be about ${isFinite(r.breakEvenPenalty) ? r.breakEvenPenalty.toFixed(1) : "infinitely many"} times the gain to deter.</p>`;
     t += `<p>Public blockchains raise the chance of detection, because every transaction stays on record. That advantage disappears for money routed through mixers and unhosted wallets, which is why FATF's ${link("https://www.fatf-gafi.org/en/topics/virtual-assets.html", "travel rule")} and analytics matter. Cooperation across borders multiplies everything else: an address identified in India means little if the exchange that cashes it out is based in a country that ignores requests.</p>`;
-    t += `<p>Try setting cooperation to 100% and compare it with raising the penalty. For a smaller economy such as Sri Lanka, with limited supervisory staff, information-sharing agreements with neighbours and shared analytics capacity often add more to detection than tougher penalties.</p>`;
+    t += `<p>Try setting cooperation to 100% and compare it with raising the penalty. For a smaller economy with limited supervisory staff, information-sharing agreements with neighbours and shared analytics capacity often add more to detection than tougher penalties.</p>`;
     $("#bk-narr").innerHTML = t;
   }
   $("#bk-method").innerHTML = `<div class="formula">detection on traceable routes = 1 − (1 − 0.5 × travel rule) × (1 − 0.4 × analytics)</div>
@@ -776,13 +776,18 @@ function renderRisk(){
    10 INDIA AND SRI LANKA
    ========================================================= */
 function renderSouth(){
-  const sp = D.slReserves.points;
-  C.line($("#ch-slres"), { labels: sp.map(p => p[0]), series: [{ name: "Reserves", color: COL.gold, values: sp.map(p => p[1]), dots: true, area: true }], yMin: 5, yMax: 8, yFmt: v => "$" + v.toFixed(1), height: 170, tipFmt: v => "$" + v + " bn" });
+  $("#stance-table").innerHTML = `<tr><th>Economy</th><th>Stance</th></tr>
+    <tr><td>China</td><td>Ban on trading and mining since 2021; e-CNY</td></tr>
+    <tr><td>European Union</td><td>License firms under MiCA; ${D.mica.casps} authorised by July 2026</td></tr>
+    <tr><td>United States</td><td>Federal stablecoin law (GENIUS Act, 2025); market-structure bill stalled</td></tr>
+    <tr><td>Hong Kong</td><td>Licensed stablecoin issuers since August 2025</td></tr>
+    <tr><td>India</td><td>Tax and watch: 30% tax, 1% TDS, AML registration</td></tr>
+    <tr><td>Several smaller economies</td><td>Building VASP licensing to meet FATF standards</td></tr>`;
   const stats = [
-    { v: "$719.5 bn", l: "India's FX reserves", s: `6 Nov 2026, ${link(D.india.reservesSource, "RBI")}`, c: COL.teal },
-    { v: "₹253.8 lakh cr", l: "Indian bank deposits", s: `Dec 2025, about 3.75× reserves. ${link(D.india.depositsSource, "RBI")}`, c: COL.teal },
-    { v: "$7.6 bn", l: "Sri Lanka remittances, Jan-Oct 2026", s: `Record. ${link(D.sriLanka.remitSource, "CBSL via Daily FT")}`, c: COL.gold },
-    { v: "Rs 20.6 tn", l: "Sri Lankan bank deposits", s: `June 2026, about 9× reserves. ${link(D.sriLanka.depositsSource, "CBSL via Daily FT")}`, c: COL.gold }
+    { v: "39 million", l: "Indians trading crypto, mid-2026", s: `Holding about $2.1 bn. ${link(D.india.tradersSource, "Reuters")}`, c: COL.teal },
+    { v: "66% to 70%+", l: "Indian trading done offshore", s: `Model estimate and ${link("https://ambcrypto.com/indias-budget-2026-new-penalties-hit-crypto-reporting-is-a-fresh-crackdown-next/", "industry estimate")}, after the 1% TDS`, c: COL.rose },
+    { v: String(D.mica.casps), l: "Crypto firms licensed under MiCA", s: `By 1 July 2026. ${link(D.mica.source, "Ecovis, citing ESMA")}`, c: COL.slate },
+    { v: "$173 bn", l: "Stablecoin savings in emerging markets", s: `Standard Chartered estimate, Oct 2025. ${link(D.stdChartered.source, "Reuters")}`, c: COL.gold }
   ];
   $("#south-stats").innerHTML = stats.map(t => `<div class="stat" style="--accent:${t.c}"><div class="v">${t.v}</div><div class="l">${t.l}</div><div class="s">${t.s}</div></div>`).join("");
   const tlI = [
@@ -799,14 +804,16 @@ function renderSouth(){
     ["Mar 2020", "Supreme Court strikes down the RBI's 2018 banking ban."]
   ];
   const tlS = [
-    ["Oct 2026", "Officials brief the national AML/CFT committee on virtual asset rules ahead of Sri Lanka's next mutual evaluation."],
-    ["Jul 2026", "Cabinet names the SEC as regulator for virtual asset service providers, within a structure coordinated by the CBSL, its FIU and the Inland Revenue Department."],
-    ["Jul 2026", "Amendments to the Financial Transactions Reporting Act go before Parliament to bring VASPs under FIU supervision. The government states crypto is not legal tender and no exchange is authorised."],
-    ["Feb 2026", "The CBSL's governing board agrees to set up a VASP framework."],
-    ["2022", "Economic crisis: default, reserves near exhaustion, tight capital controls and an IMF programme."]
+    ["Sep 2026", "The US Senate fails to advance the CLARITY Act on market structure, 49-50."],
+    ["Jul 2026", "MiCA's transition period ends across the EU; only licensed firms may serve EU clients. USDT leaves EU-regulated platforms."],
+    ["Jul 2026", "Sri Lanka's Cabinet names its Securities and Exchange Commission as regulator for virtual asset service providers, one of several smaller economies building such regimes."],
+    ["Aug 2025", "Hong Kong's Stablecoins Ordinance takes effect."],
+    ["Jul 2025", "The US GENIUS Act becomes law, setting federal rules for stablecoin issuers."],
+    ["Jun 2024", "MiCA's stablecoin rules apply in the EU."],
+    ["2021", "China bans crypto trading and mining."]
   ];
   $("#tl-india").innerHTML = tlI.map(e => `<div class="ev"><div class="dt">${e[0]}</div><div class="tx">${e[1]}</div></div>`).join("") + `<p class="source-line">${link(D.india.tradersSource, "Reuters")}, ${link("https://www.business-standard.com/budget/news/budget-2026-penalties-non-compliance-crypto-reporting-126020100987_1.html", "Business Standard")}, ${link("https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1313", "RBI FSR")}.</p>`;
-  $("#tl-sl").innerHTML = tlS.map(e => `<div class="ev"><div class="dt">${e[0]}</div><div class="tx">${e[1]}</div></div>`).join("") + `<p class="source-line">${link("https://dgi.gov.lk/images/2026/07/Cabinet_Decision_on_27.07.2026_English.pdf", "Cabinet decision")}, ${link("https://www.ft.lk/front-page/Govt-signals-regulated-path-for-virtual-assets-but-crypto-remains-out/44-794535", "Daily FT")}, ${link("https://www.ft.lk/a/b/1-798542", "Daily FT")}.</p>`;
+  $("#tl-sl").innerHTML = tlS.map(e => `<div class="ev"><div class="dt">${e[0]}</div><div class="tx">${e[1]}</div></div>`).join("") + `<p class="source-line">${link("https://www.orrick.com/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation", "Orrick")}, ${link("https://www.esma.europa.eu/sites/default/files/2026-04/ESMA75-113276571-1679_Statement_on_the_end_of_transitional_periods_under_MiCA.pdf", "ESMA")}, ${link("https://dgi.gov.lk/images/2026/07/Cabinet_Decision_on_27.07.2026_English.pdf", "Cabinet decision")}, ${link("https://www.paulhastings.com/insights/crypto-policy-tracker/senate-continues-negotiations-on-the-clarity-act-genius-act-implementation-continues-one-year-after-enactment-9th-circuit-affirms-block-on-fincen-border-reporting-order-and-dtcc-moves-forward-on", "Paul Hastings")}.</p>`;
 
   // policy builder
   const ctr = $("#pol-controls");
@@ -819,15 +826,15 @@ function renderSouth(){
     bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.classList.remove("on")); b.classList.add("on"); cb(+b.dataset.v); clearPresetHighlight("pol-presets"); run(); }));
     return { set: v => { bs.forEach(x => x.classList.toggle("on", +x.dataset.v === v)); cb(v); } };
   };
-  const sStance = segCtl("Legal stance on crypto", ["Ban", "Tax and watch", "License"], 1, v => stance = v, "India today: tax and watch. Sri Lanka is moving towards licensing.");
+  const sStance = segCtl("Legal stance on crypto", ["Ban", "Tax and watch", "License"], 1, v => stance = v, "India today: tax and watch. The EU licenses; China bans.");
   const tds = slider(ctr, { id: "pol-tds", label: "TDS on each crypto transfer", min: 0, max: 1, step: .05, value: 1, fmt: v => v.toFixed(2) + "%", onInput: () => { clearPresetHighlight("pol-presets"); run(); } });
   const sStable = segCtl("Stablecoins", ["Not allowed", "Licensed dollar coins", "Dollar and local coins"], 0, v => stable = v);
   const travel = slider(ctr, { id: "pol-travel", label: "Travel rule and P2P monitoring", min: 0, max: 1, step: .05, value: .4, fmt: v => pct(v), onInput: () => { clearPresetHighlight("pol-presets"); run(); } });
   const cbdcS = slider(ctr, { id: "pol-cbdc", label: "Push on UPI links and CBDC corridors", min: 0, max: 1, step: .05, value: .4, fmt: v => pct(v), onInput: () => { clearPresetHighlight("pol-presets"); run(); } });
-  const sReg = segCtl("India-Sri Lanka information sharing", ["No", "Yes"], 0, v => region = v);
+  const sReg = segCtl("Regional information sharing", ["No", "Yes"], 0, v => region = v);
   const pe = $("#pol-presets");
   const presets = [
-    { name: "India today", v: { stance: 1, tds: 1, stable: 0, travel: .4, cbdc: .4, region: 0 } },
+    { name: "Tax and watch (India today)", v: { stance: 1, tds: 1, stable: 0, travel: .4, cbdc: .4, region: 0 } },
     { name: "Ban", v: { stance: 0, tds: 1, stable: 0, travel: .5, cbdc: .4, region: 0 } },
     { name: "License, low TDS", v: { stance: 2, tds: .1, stable: 1, travel: .7, cbdc: .5, region: 0 } },
     { name: "License, local coins, regional", v: { stance: 2, tds: .1, stable: 2, travel: .8, cbdc: .8, region: 1 } }
@@ -848,7 +855,7 @@ function renderSouth(){
     if (stance !== 2) recs.push(`<b>Move from ${stance === 0 ? "a ban" : "tax-and-watch"} to licensing.</b> Licensing raises consumer protection and visibility at once, because users stay on platforms that regulators can inspect.`);
     if (p.travel < 0.6) recs.push(`<b>Enforce the travel rule and watch peer-to-peer markets.</b> This is the single lever that raises AML strength, visibility and capital-control integrity together.`);
     if (stable === 1) recs.push(`<b>Weigh the sovereignty cost of licensed dollar coins.</b> They improve visibility but reduce monetary sovereignty in this model by 25 points. Pairing them with well-regulated local-currency tokens recovers part of that.`);
-    if (!region) recs.push(`<b>Set up India-Sri Lanka information sharing.</b> It strengthens AML and reduces leakage at little cost, and it matters most for the smaller supervisor.`);
+    if (!region) recs.push(`<b>Set up regional information sharing with neighbouring supervisors.</b> It strengthens AML and reduces leakage at little cost, and it matters most for smaller supervisors.`);
     if (p.cbdc < 0.5) recs.push(`<b>Push harder on UPI links and CBDC corridors.</b> Cheap, fast local-currency options abroad reduce the pull towards dollar tokens.`);
     if (!recs.length) recs.push("This package scores well across all six goals. The main risk is execution: licensing, monitoring and cross-border cooperation all need supervisory staff and analytics capacity.");
     STATE.policy.recs = recs;
@@ -888,13 +895,13 @@ function renderPath(){
   $("#path-summary").innerHTML = cards.map(c => `<div class="card" style="cursor:pointer" data-goto="${c[4]}"><div class="kicker" style="color:var(--muted)">${c[0]}</div><h3>${c[1]}</h3><p class="small" style="color:var(--ink-2)">${c[2]}</p></div>`).join("");
   const recs = [];
   (d.recs || []).forEach(r => recs.push([r, `From the dollarisation lab, where your settings give a net pull of ${d.res.N.toFixed(1)}.`]));
-  if (run.verdict !== "held") recs.push(["Require stablecoins used in India or Sri Lanka to hold reserves in cash and short-term government debt, with daily disclosure.", `From the stablecoin lab: with ${pct(1 - STATE.runP.liquid)} of reserves in less liquid assets and your behaviour settings, the peg ${run.verdict === "broke" ? "broke" : "wobbled"}.`]);
+  if (run.verdict !== "held") recs.push(["Require stablecoins used in the country to hold reserves in cash and short-term government debt, with daily disclosure.", `From the stablecoin lab: with ${pct(1 - STATE.runP.liquid)} of reserves in less liquid assets and your behaviour settings, the peg ${run.verdict === "broke" ? "broke" : "wobbled"}.`]);
   if (cb.res.peak > 0.1) recs.push(["Set a holding limit on any retail CBDC and keep it non-interest-bearing, or prepare a lend-back facility.", `From the CBDC lab: up to ${pct(cb.res.peak, 1)} of deposits moved into the CBDC.`]);
   if (bk.r.ev > 0) recs.push(["Raise the chance of detection before raising penalties: travel-rule coverage, analytics and cross-border cooperation.", `From the laundering lab: detection is only ${pct(bk.r.pd, 1)}, so laundering still pays on average.`]);
   (po.recs || []).slice(0, 3).forEach(r => recs.push([r, "From the policy builder."]));
   if (top.id === "B") recs.push(["Prepare for a split payment system: diversify settlement options without joining any single bloc's platform exclusively, and assess sanctions exposure of each rail.", "From the geopolitics explorer, where a split system leads."]);
   if (top.id === "A") recs.push(["Prepare for wide dollar-token use: license issuers that serve local users, require local legal entities, and monitor the peer-to-peer premium.", "From the geopolitics explorer, where dollar tokens spread."]);
-  if (top.id === "C") recs.push(["Invest early in Project Nexus and bilateral UPI links, and bring Sri Lanka's fast-payment system into the same network.", "From the geopolitics explorer, where linked public rails lead."]);
+  if (top.id === "C") recs.push(["Invest early in Project Nexus and bilateral UPI links, and bring neighbouring countries' fast-payment systems into the same network.", "From the geopolitics explorer, where linked public rails lead."]);
   $("#path-recs").innerHTML = recs.map(r => `<li>${r[0]}<br><span class="small">${r[1]}</span></li>`).join("");
 
   const core = [
@@ -902,7 +909,7 @@ function renderPath(){
     ["Keep activity where regulators can see it", "Bans and high transaction taxes push trading offshore, where regulators see nothing. Licensing with a low TDS and strong reporting keeps visibility and protects users. India's 1% TDS is the clearest example of a tool that works against its own aim."],
     ["Defend monetary reach with returns and alternatives", "The strongest defence against digital dollarisation is a currency worth holding: positive real deposit rates, credible inflation control and convenient local digital options. Controls help at the margin but leak."],
     ["Build cross-border links that keep national currencies", "UPI links, Project Nexus and well-designed CBDC corridors cut remittance costs without pushing households into dollars. They also reduce reliance on any single foreign platform, whether US-issued tokens or China-led rails."],
-    ["Share information across borders", "Detection, more than penalties, deters laundering. India-Sri Lanka information sharing, common travel-rule standards and shared analytics capacity help most for the smaller supervisor."],
+    ["Share information across borders", "Detection, more than penalties, deters laundering. Regional information sharing, common travel-rule standards and shared analytics capacity help most for the smaller supervisor."],
     ["Plan for failure", "Require segregated customer assets, local legal entities for platforms serving local users, clear loss-allocation rules after hacks, and reserve rules for stablecoins. The WazirX and Binance episodes show the cost of leaving these questions open."]
   ];
   $("#core-recs").innerHTML = core.map(c => `<div class="card"><h4>${c[0]}</h4><p class="small" style="color:var(--ink-2);font-size:13px">${c[1]}</p></div>`).join("");
@@ -919,8 +926,7 @@ function renderSources(){
       ["World Bank, Remittance Prices Worldwide, Issue 53", D.remitCosts.source.url],
       ["RBI, Balance of Payments Q4 2025-26", "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62890"],
       ["RBI, Financial Stability Report, December 2025", "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1313"],
-      ["CBSL, External Sector Performance, August 2026", "https://www.cbsl.gov.lk/en/node/20956"],
-      ["Sri Lanka Cabinet decisions, 27 July 2026", "https://dgi.gov.lk/images/2026/07/Cabinet_Decision_on_27.07.2026_English.pdf"],
+            ["Sri Lanka Cabinet decisions, 27 July 2026 (example of a new VASP regime)", "https://dgi.gov.lk/images/2026/07/Cabinet_Decision_on_27.07.2026_English.pdf"],
       ["ESMA, statement on the end of MiCA transitional periods", "https://www.esma.europa.eu/sites/default/files/2026-04/ESMA75-113276571-1679_Statement_on_the_end_of_transitional_periods_under_MiCA.pdf"]
     ]],
     ["Market and crime data", [
